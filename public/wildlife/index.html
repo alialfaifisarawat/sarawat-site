@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>أفلام البيئة | سروات</title>
+<meta name="description" content="أفلام معلوماتية بكتابة سردية، أخرجتها سروات للمركز الوطني لتنمية الحياة الفطرية.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="أفلام البيئة | سروات">
+<meta property="og:description" content="أفلام معلوماتية بكتابة سردية، أخرجتها سروات للمركز الوطني لتنمية الحياة الفطرية.">
+<meta property="og:image" content="img/cheetah-2.webp">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF}
+
+:root{
+  /* ثلاثة ألوان فقط: الأسود والأبيض وأزرق الشعار، والدرجات الثانوية شفافية من الأبيض */
+  --bg:#000;
+  --text:#fff;
+  --blue:#0064ff;
+  --muted:rgba(255,255,255,.68);
+  --line:rgba(255,255,255,.16);
+  --radius:clamp(14px,1.5vw,24px);
+  --gutter:clamp(16px,5.3vw,108px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:clamp(1rem,.96rem + .25vw,1.15rem);line-height:1.75}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* الشريط العلوي */
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(12px,1.6vw,24px) var(--gutter);border-bottom:1px solid var(--line)}
+.top img{width:clamp(96px,8vw,136px);height:auto}
+.top nav{display:flex;gap:clamp(20px,2.4vw,40px)}
+.top nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+.top nav a:hover{color:var(--text)}
+
+/* الهيدر: لقطات متكررة */
+.hero{position:relative;height:clamp(500px,70svh,820px);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gutter) clamp(24px,3.4vw,52px)}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform-origin:50% 100%;opacity:0;transition:opacity 1.2s ease;transform:scale(1.001)}
+.slide.on{opacity:1;animation:drift 8s linear both}
+@keyframes drift{from{transform:scale(1.001)}to{transform:scale(1.05)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 0,rgba(0,0,0,.88) 26%,rgba(0,0,0,.64) 52%,rgba(0,0,0,.2) 74%,rgba(0,0,0,.1) 100%)}
+.hero-text{position:relative;z-index:1}
+.eyebrow{color:var(--text)}
+.hero h1{font-weight:500;font-size:clamp(2.5rem,1.4rem + 4.9vw,6rem);line-height:1.2;margin-top:.25em;max-width:15em}
+.intro{margin-top:.9em;max-width:38em;color:rgba(255,255,255,.85)}
+.controls{position:relative;z-index:1;display:flex;align-items:center;gap:clamp(16px,2vw,32px);margin-top:clamp(20px,2.4vw,36px)}
+.dashes{display:flex;gap:clamp(4px,.7vw,10px);flex:0 1 auto;min-width:0}
+.dashes button{display:block;width:clamp(16px,2.4vw,34px);padding:10px 0;flex:0 1 auto}
+.dashes button::before{content:"";display:block;height:3px;background:rgba(255,255,255,.3);transition:background .2s}
+.dashes button:hover::before{background:rgba(255,255,255,.6)}
+.dashes button[aria-current=true]::before{background:#fff}
+.toggle{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.45);display:grid;place-items:center}
+.toggle svg{width:13px;height:13px;fill:currentColor}
+
+/* التبويبات */
+.tabs-wrap{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;align-items:center;gap:4px;padding:12px var(--gutter);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:baseline;gap:.6em;padding:.55em 1.15em;border-radius:999px;color:rgba(255,255,255,.8);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.tab span{font-size:.78em;color:rgba(255,255,255,.6)}
+.tab:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.tab[aria-current=page]{background:var(--text);color:#000}
+.tab[aria-current=page] span{color:rgba(0,0,0,.6)}
+.tab-offer{position:sticky;inset-inline-end:0;margin-inline-start:auto;background:#000;box-shadow:0 0 0 10px #000;border:1px solid var(--blue);color:var(--text)}
+.tab-offer::before{content:"";position:absolute;top:-12px;bottom:-12px;inset-inline-start:100%;width:var(--gutter);background:#000;pointer-events:none}
+.tab-offer:hover{background:var(--blue)}
+.tab-offer[aria-current=page]{background:var(--blue);color:#fff}
+.where{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px var(--gutter);border-bottom:1px solid var(--line);color:var(--muted);font-size:.86em}
+.where b{font-weight:500;color:var(--text)}
+.where small{font-size:.82em;margin-inline-start:.7em;color:rgba(255,255,255,.6)}
+.bar{display:flex;gap:0;width:clamp(120px,24vw,340px);height:3px;background:rgba(255,255,255,.18);flex:none}
+.bar i{flex:1;background:transparent}
+.bar i.on{background:var(--blue)}
+
+/* صفحة المشروع */
+.page{padding:clamp(44px,5.6vw,88px) var(--gutter) clamp(64px,8vw,128px)}
+.page:focus{outline:none}
+.num{display:inline-block;padding:.05em .7em;border-radius:999px;background:var(--blue);color:#fff;font-size:.85em;font-weight:500}
+.page h2{font-weight:500;font-size:clamp(2.2rem,1.5rem + 3vw,4.4rem);line-height:1.25;margin-top:.2em}
+.lede{color:var(--muted);margin-top:.6em;max-width:42em;font-size:1.08em}
+.player,.still{outline:1px solid var(--line);outline-offset:-1px}
+.player:focus-visible,.still:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.play.center{inset-inline-start:50%;transform:translateX(50%)}
+.versions{display:inline-flex;gap:2px;margin-top:clamp(20px,2.4vw,32px);padding:3px;border:1px solid var(--line);border-radius:999px}
+.versions button{padding:.3em 1.1em;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}
+.versions button:hover{color:var(--text)}
+.versions button[aria-pressed=true]{background:var(--text);color:#000}
+.versions + .player{margin-top:clamp(12px,1.4vw,20px)}
+.player{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:var(--radius);margin-top:clamp(28px,3.6vw,56px);color:#000;text-decoration:none}
+.player img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.player:hover img{transform:scale(1.015)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;bottom:clamp(12px,2.4vw,32px);inset-inline-start:clamp(12px,2.4vw,32px);display:inline-flex;align-items:center;gap:.6em;padding:.55em 1.25em;border-radius:999px;background:var(--text);font-weight:500;line-height:1.5;transition:background .2s,color .2s}
+.play svg{width:.65em;height:.75em;fill:currentColor}
+.player:hover .play{background:var(--blue);color:#fff}
+/* شبكة الصور: عمودان متساويا الارتفاع، وخلايا بأطوال متعاكسة */
+.stills{--gap:clamp(8px,1vw,16px);display:grid;gap:var(--gap);margin-top:var(--gap);grid-template-columns:7fr 5fr;grid-template-rows:repeat(9,clamp(30px,4.05vw,64px));grid-template-areas:"a b" "a b" "a b" "a b" "a d" "c d" "c d" "c d" "c d"}
+.stills.flip{grid-template-columns:5fr 7fr;grid-template-areas:"b a" "b a" "b a" "b a" "d a" "d c" "d c" "d c" "d c"}
+.still{display:block;width:100%;height:100%;min-height:0;overflow:hidden;background:#000;border-radius:var(--radius)}
+.still:nth-child(1){grid-area:a}
+.still:nth-child(2){grid-area:b}
+.still:nth-child(3){grid-area:c}
+.still:nth-child(4){grid-area:d}
+.still img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.6,.2,1)}
+.still:hover img{transform:scale(1.025)}
+.pager{display:flex;justify-content:space-between;gap:24px;margin-top:clamp(40px,5vw,72px);padding-top:20px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;color:var(--muted);transition:color .2s}
+.pager a:hover{color:var(--text)}
+.pager a b{display:block;font-weight:400;color:var(--text);font-size:1.15em}
+.pager a:last-child{text-align:left;margin-inline-start:auto}
+
+/* صفحة الباقة: لوحة زرقاء، ثم مسار الخطوات، ثم بطاقة التواصل البيضاء */
+.page.is-offer{display:grid;gap:clamp(40px,6vw,96px)}
+.offer-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:end;padding:clamp(28px,5.4vw,88px);background:var(--blue);color:#fff;border-radius:calc(var(--radius) * 1.5)}
+.page .offer-panel h2{font-weight:500;font-size:clamp(2.7rem,1.3rem + 6.4vw,7.6rem);line-height:1.18;margin:0}
+.offer-panel p{margin-top:1em;max-width:36em;font-size:clamp(1.05rem,1rem + .55vw,1.5rem);line-height:1.8}
+.pixels{display:grid;grid-template-columns:repeat(6,clamp(14px,2.5vw,38px));gap:clamp(4px,.7vw,10px);direction:ltr}
+.pixels i{aspect-ratio:1;background:#fff;border-radius:2px}
+.pixels i.k{background:#000}
+.pixels i.o{background:none}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.step-head{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);margin-bottom:clamp(20px,2.2vw,32px)}
+.step:not(:last-child) .step-head::after{content:"";flex:1;border-top:2px dashed rgba(255,255,255,.34)}
+.step-icon{flex:none;display:grid;place-items:center;width:clamp(56px,5.4vw,76px);aspect-ratio:1;background:var(--blue);border-radius:var(--radius);color:#fff}
+.step-icon svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-weight:500;font-size:clamp(1.35rem,1.15rem + .8vw,1.9rem);line-height:1.4;margin-bottom:.5em}
+.step p{color:var(--muted);max-width:26em}
+
+.contact-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:clamp(24px,4vw,56px);padding:clamp(28px,4.4vw,72px);background:#fff;color:#000;border-radius:calc(var(--radius) * 1.5)}
+.contact-card>img{width:clamp(150px,17vw,260px);height:auto}
+.mail{display:inline-flex;align-items:center;gap:.5em;direction:ltr;color:#000;text-decoration:none;font-size:clamp(.95rem,5vw,3rem);line-height:1.3;white-space:nowrap;transition:color .2s}
+.mail svg{flex:none;width:1em;height:1em;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mail:hover{color:var(--blue)}
+
+/* عرض الصورة بملء الشاشة */
+dialog{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;border:0;background:rgba(0,0,0,.96);color:var(--text)}
+dialog[open]{display:flex;align-items:center;justify-content:center}
+dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:contain;border-radius:var(--radius)}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:1.3rem;line-height:1}
+.lb-close{top:16px;inset-inline-end:16px}
+.lb-prev{inset-inline-start:16px;top:calc(50% - 24px)}
+.lb-next{inset-inline-end:16px;top:calc(50% - 24px)}
+
+@media (max-width:760px){
+  .offer-panel{grid-template-columns:minmax(0,1fr)}
+  .pixels{justify-self:start}
+  .steps{grid-template-columns:minmax(0,1fr);gap:0}
+  .step{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px}
+  .step-head{grid-row:1 / span 2;flex-direction:column;gap:8px;margin-bottom:0}
+  .step:not(:last-child) .step-head::after{border-top:0;border-inline-start:2px dashed rgba(255,255,255,.34);min-height:20px;margin-bottom:8px}
+  .step p{padding-bottom:28px}
+  .tab-offer{margin-inline-start:12px}
+  .stills,.stills.flip{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:none}
+  .still,.still:nth-child(1),.still:nth-child(2),.still:nth-child(3),.still:nth-child(4){grid-area:auto;height:auto}
+  .still:nth-child(1),.still:nth-child(4){grid-column:1/-1;aspect-ratio:16/9}
+  .still:nth-child(2),.still:nth-child(3){aspect-ratio:1/1}
+  .where small{display:none}
+  .pager b{font-size:1em}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.on{animation:none;transition:none;transform:none}
+  .player img,.still img{transition:none}
+  .player:hover img,.still:hover img{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#" data-home aria-label="سروات، الصفحة الأولى"><img src="img/logo-white.png" alt="سروات SARAWAT" width="491" height="177"></a>
+  <nav aria-label="الروابط الرئيسية">
+    <a href="#" data-home>الأفلام</a>
+    <a href="#offer">تواصل</a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="لقطات من الأفلام">
+  <div id="slides"></div>
+  <div class="hero-text">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p class="intro" id="intro"></p>
+  </div>
+  <div class="controls">
+    <div class="dashes" id="dashes"></div>
+    <button class="toggle" id="toggle" type="button"></button>
+  </div>
+</section>
+
+<div class="tabs-wrap" id="tabs-wrap">
+  <nav class="tabs" id="tabs" aria-label="صفحات المشاريع"></nav>
+  <div class="where" id="where" aria-live="polite"></div>
+</div>
+
+<main class="page" id="page" tabindex="-1">
+  <noscript>
+    <p>شاهد الأفلام على Vimeo:</p>
+    <p><a href="https://vimeo.com/1040692524">الفهد الصياد</a></p>
+    <p><a href="https://vimeo.com/1040694595">قرود البابون</a></p>
+    <p><a href="https://vimeo.com/1112108016">يوم التأسيس</a></p>
+    <p><a href="https://vimeo.com/1242781983">30X30</a></p>
+    <p><a href="https://vimeo.com/1242780414">اليوم الوطني السعودي 95</a></p>
+    <p><a href="https://vimeo.com/1112646838">السلاحف البحرية</a></p>
+    <p><a href="https://vimeo.com/1040932856">الاحتفال باستضافة السعودية لكأس العالم 2034</a></p>
+  </noscript>
+</main>
+
+<dialog id="lb" aria-label="عرض اللقطة بملء الشاشة">
+  <img id="lb-img" alt="">
+  <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="إغلاق">×</button>
+  <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="اللقطة السابقة">›</button>
+  <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="اللقطة التالية">‹</button>
+</dialog>
+
+<script src="projects.js"></script>
+<script>
+(function () {
+  var S = window.SITE, P = S.projects, O = S.offer;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- الهيدر ---------- */
+  $('eyebrow').textContent = S.collection + '، ' + S.client;
+  $('title').textContent = S.title;
+  $('intro').textContent = S.intro;
+
+  var loop = [], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  P.forEach(function (p) { (p.loop || []).forEach(function (src) { loop.push({ src: src, title: p.title }); }); });
+
+  var cur = 0, playing = !reduce, timer = null, slides = [], dashes = [];
+  var ICON_PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l9 6-9 6z"/></svg>';
+
+  function makeSlide(item) {
+    var el;
+    if (/\.mp4$/i.test(item.src)) {
+      el = document.createElement('video');
+      el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'none';
+      el.setAttribute('muted', ''); el.dataset.src = item.src;
+    } else {
+      el = document.createElement('img');
+      el.alt = ''; el.dataset.src = item.src;
+    }
+    el.className = 'slide';
+    el.setAttribute('aria-hidden', 'true');
+    return el;
+  }
+  function load(i) { var e = slides[i]; if (e && !e.getAttribute('src')) e.setAttribute('src', e.dataset.src); }
+  function show(i) {
+    cur = (i + loop.length) % loop.length;
+    load(cur); load((cur + 1) % loop.length);
+    slides.forEach(function (e, n) {
+      var on = n === cur;
+      e.classList.toggle('on', on);
+      if (e.tagName === 'VIDEO') { if (on && playing) { e.play().catch(function () {}); } else { e.pause(); } }
+    });
+    dashes.forEach(function (d, n) { d.setAttribute('aria-current', n === cur ? 'true' : 'false'); });
+  }
+  function arm() {
+    clearTimeout(timer);
+    if (playing && loop.length > 1) timer = setTimeout(function () { show(cur + 1); arm(); }, 6000);
+  }
+  function setPlaying(v) {
+    playing = v;
+    var t = $('toggle');
+    t.innerHTML = v ? ICON_PAUSE : ICON_PLAY;
+    t.setAttribute('aria-label', v ? 'إيقاف اللقطات' : 'تشغيل اللقطات');
+    var e = slides[cur];
+    if (e) {
+      e.style.animationPlayState = v ? 'running' : 'paused';
+      if (e.tagName === 'VIDEO') { if (v) { e.play().catch(function () {}); } else { e.pause(); } }
+    }
+    arm();
+  }
+  loop.forEach(function (item, i) {
+    var el = makeSlide(item);
+    slides.push(el); $('slides').appendChild(el);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'لقطة ' + (i + 1) + ' من ' + loop.length + '، ' + item.title);
+    b.addEventListener('click', function () { show(i); arm(); });
+    dashes.push(b); $('dashes').appendChild(b);
+  });
+  $('toggle').addEventListener('click', function () { setPlaying(!playing); });
+  show(0); setPlaying(playing);
+
+  /* ---------- التبويبات ---------- */
+  var tabs = P.map(function (p, i) {
+    return '<a class="tab" data-id="' + esc(p.id) + '" href="#' + esc(p.id) + '"><span>' + pad(i + 1) + '</span>' + esc(p.tab || p.title) + '</a>';
+  }).join('');
+  tabs += '<a class="tab tab-offer" data-id="' + esc(O.id) + '" href="#' + esc(O.id) + '">' + esc(O.tab) + '</a>';
+  $('tabs').innerHTML = tabs;
+
+  /* ---------- الصفحات ---------- */
+  var PLAY = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
+  var lbList = [], lbIndex = 0;
+
+  function projectHTML(p, i) {
+    var prev = P[i - 1], next = P[i + 1];
+    var vimeo = p.versions ? p.versions[0].vimeo : p.vimeo;
+    var versions = p.versions ? '<div class="versions" role="group" aria-label="نسخة الفيلم">' + p.versions.map(function (v, n) {
+      return '<button type="button" data-version="' + esc(v.vimeo) + '" aria-pressed="' + (n ? 'false' : 'true') + '">' + esc(v.label) + '</button>';
+    }).join('') + '</div>' : '';
+    return '<p class="num">' + pad(i + 1) + '</p>' +
+      '<h2>' + esc(p.title) + '</h2>' +
+      '<p class="lede">' + esc(p.description) + '</p>' +
+      versions + '<a class="player" href="https://vimeo.com/' + esc(vimeo) + '" data-vimeo="' + esc(vimeo) + '" aria-label="شاهد فيلم ' + esc(p.title) + '">' +
+        '<img src="' + esc(p.poster.src) + '" alt="' + esc(p.poster.alt) + '">' +
+        '<span class="play' + (p.play === 'center' ? ' center' : '') + '">' + PLAY + 'شاهد الفيلم</span></a>' +
+      '<div class="stills' + (i % 2 ? ' flip' : '') + '">' + p.stills.slice(0, 4).map(function (s, n) {
+        return '<button class="still" type="button" data-still="' + n + '" aria-label="افتح اللقطة بملء الشاشة: ' + esc(s.alt) + '"><img src="' + esc(s.src) + '" alt="' + esc(s.alt) + '"' + (s.pos ? ' style="object-position:' + esc(s.pos) + '"' : '') + ' loading="lazy"></button>';
+      }).join('') + '</div>' +
+      '<nav class="pager" aria-label="التنقل بين الأفلام">' +
+        (prev ? '<a href="#' + esc(prev.id) + '">الفيلم السابق<b>' + esc(prev.tab || prev.title) + '</b></a>' : '') +
+        '<a href="#' + (next ? esc(next.id) : esc(O.id)) + '">' + (next ? 'الفيلم التالي' : 'الخطوة التالية') + '<b>' + esc(next ? (next.tab || next.title) : O.tab) + '</b></a>' +
+      '</nav>';
+  }
+  var ICONS = {
+    pen: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+    coins: '<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="M16.71 13.88l.7.71-2.82 2.82"/>'
+  };
+  /* مربعات مستوحاة من مربعات الشعار */
+  var PIXELS = '......' + '....w.' + '..w.ww' + '.k.www' + 'w.wwkw' + 'wwwwww';
+  function offerHTML() {
+    return '<section class="offer-panel" aria-labelledby="t-offer"><div>' +
+        '<h2 id="t-offer">' + esc(O.title) + '</h2><p>' + esc(O.text) + '</p></div>' +
+        '<div class="pixels" aria-hidden="true">' + PIXELS.split('').map(function (c) {
+          return '<i class="' + (c === '.' ? 'o' : c === 'k' ? 'k' : '') + '"></i>';
+        }).join('') + '</div></section>' +
+      '<div class="steps">' + O.traits.map(function (t) {
+        return '<div class="step"><div class="step-head"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[t.icon] + '</svg></span></div>' +
+          '<h3>' + esc(t.title) + '</h3><p>' + esc(t.text) + '</p></div>';
+      }).join('') + '</div>' +
+      '<section class="contact-card" aria-label="تواصل">' +
+        '<img src="img/logo-black.png" alt="سروات SARAWAT" width="491" height="177">' +
+        '<a class="mail" href="mailto:' + esc(O.email) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg>' + esc(O.email) + '</a>' +
+      '</section>';
+  }
+
+  /* التنقل لا يعتمد على تغيير عنوان الصفحة، حتى يعمل داخل أي إطار معاينة */
+  function readHash() {
+    try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; }
+  }
+  function writeHash(id) {
+    try { history.pushState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {}
+  }
+  var currentId = readHash(), firstRender = true;
+  function route() {
+    var id = currentId;
+    var i = -1;
+    P.forEach(function (p, n) { if (p.id === id) i = n; });
+    var isOffer = id === O.id;
+    if (i < 0 && !isOffer) i = 0;
+    var page = $('page');
+
+    if (isOffer) {
+      page.innerHTML = offerHTML();
+      page.classList.add('is-offer');
+      lbList = [];
+      document.title = O.tab + ' | سروات';
+      $('where').innerHTML = '<span>أنت هنا: <b>' + esc(O.tab) + '</b></span>';
+    } else {
+      var p = P[i];
+      page.innerHTML = projectHTML(p, i);
+      page.classList.remove('is-offer');
+      lbList = p.stills;
+      document.title = p.title + ' | سروات';
+      var bar = '';
+      P.forEach(function (_, n) { bar += '<i class="' + (n === i ? 'on' : '') + '"></i>'; });
+      $('where').innerHTML = '<span>أنت هنا: <b><bdi>' + esc(p.tab || p.title) + '</bdi></b><small><bdi>' + (i + 1) + ' من ' + P.length + '</bdi></small></span><span class="bar" aria-hidden="true">' + bar + '</span>';
+    }
+
+    var activeId = isOffer ? O.id : P[i].id, activeTab = null;
+    document.querySelectorAll('.tab').forEach(function (t) {
+      if (t.dataset.id === activeId) { t.setAttribute('aria-current', 'page'); activeTab = t; }
+      else t.removeAttribute('aria-current');
+    });
+    if (activeTab) {
+      var bar = $('tabs'), tr = activeTab.getBoundingClientRect(), br = bar.getBoundingClientRect();
+      bar.scrollLeft += (tr.left + tr.width / 2) - (br.left + br.width / 2);
+    }
+
+    if (!firstRender) {
+      var top = $('tabs-wrap').getBoundingClientRect().top + scrollY;
+      window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      page.focus({ preventScroll: true });
+    }
+    firstRender = false;
+  }
+  function syncFromUrl() { currentId = readHash(); route(); }
+  addEventListener('hashchange', syncFromUrl);
+  addEventListener('popstate', syncFromUrl);
+  document.addEventListener('click', function (e) {
+    var home = e.target.closest('[data-home]');
+    if (home) {
+      e.preventDefault();
+      if (currentId) { currentId = ''; writeHash(''); firstRender = true; route(); }
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    var id = decodeURIComponent(link.getAttribute('href').slice(1));
+    if (id !== currentId) writeHash(id);
+    currentId = id;
+    route();
+  });
+
+  /* ---------- مشغل الفيديو والصور ---------- */
+  var lb = $('lb');
+  function vimeoSrc(id) { return 'https://player.vimeo.com/video/' + id + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1'; }
+  function lbShow(n) {
+    lbIndex = (n + lbList.length) % lbList.length;
+    $('lb-img').src = lbList[lbIndex].src;
+    $('lb-img').alt = lbList[lbIndex].alt;
+  }
+  $('page').addEventListener('click', function (e) {
+    var ver = e.target.closest('[data-version]');
+    if (ver) {
+      ver.parentNode.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === ver ? 'true' : 'false'); });
+      var id = ver.dataset.version, facade = $('page').querySelector('[data-vimeo]'), frame = $('page').querySelector('.player iframe');
+      if (facade) { facade.dataset.vimeo = id; facade.href = 'https://vimeo.com/' + id; }
+      if (frame) { frame.src = vimeoSrc(id); }
+      return;
+    }
+    var a = e.target.closest('[data-vimeo]');
+    if (a) {
+      e.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = vimeoSrc(a.dataset.vimeo);
+      f.allow = 'autoplay; fullscreen; picture-in-picture';
+      f.allowFullscreen = true;
+      f.title = a.getAttribute('aria-label');
+      var d = document.createElement('div');
+      d.className = 'player';
+      d.appendChild(f);
+      a.replaceWith(d);
+      if (playing) setPlaying(false);
+      f.focus();
+      return;
+    }
+    var s = e.target.closest('[data-still]');
+    if (s) { lbShow(+s.dataset.still); lb.showModal(); }
+  });
+  $('lb-close').addEventListener('click', function () { lb.close(); });
+  $('lb-prev').addEventListener('click', function () { lbShow(lbIndex - 1); });
+  $('lb-next').addEventListener('click', function () { lbShow(lbIndex + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') lbShow(lbIndex + 1);
+    if (e.key === 'ArrowRight') lbShow(lbIndex - 1);
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
