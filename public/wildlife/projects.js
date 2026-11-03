@@ -120,6 +120,19 @@ window.SITE = {
         { src: 'img/worldcup-3.webp', pos: '35% 50%', alt: 'جبل صخري وسماء غائمة تعبرها أشرطة بنقوش هوية الاستضافة' }
       ],
       loop: ['img/worldcup-2.webp', 'img/worldcup-1.webp']
+    },
+    {
+      id: 'demo-project',
+      title: 'مشروع تجريبي',
+      description: 'وصف مؤقت للمشروع التجريبي، يُستبدل لاحقًا بوصف المشروع الفعلي.',
+      vimeo: '1040932856',
+      poster: { src: 'img/worldcup-poster.webp', alt: 'صورة غلاف مؤقتة للمشروع التجريبي' },
+      stills: [
+        { src: 'img/worldcup-2.webp', alt: 'لقطة مؤقتة للمشروع التجريبي' },
+        { src: 'img/worldcup-4.webp', alt: 'لقطة مؤقتة للمشروع التجريبي' },
+        { src: 'img/worldcup-1.webp', pos: '50% 45%', alt: 'لقطة مؤقتة للمشروع التجريبي' },
+        { src: 'img/worldcup-3.webp', pos: '35% 50%', alt: 'لقطة مؤقتة للمشروع التجريبي' }
+      ]
     }
   ],
 
