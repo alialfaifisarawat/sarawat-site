@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 /* الشريط العلوي */
-.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(12px,1.6vw,24px) var(--gutter);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(12px,1.6vw,24px) var(--gutter);border-bottom:1px solid var(--line)}
 .top img{width:clamp(96px,8vw,136px);height:auto}
 .top nav{display:flex;gap:clamp(20px,2.4vw,40px)}
 .top nav a{color:var(--muted);text-decoration:none;transition:color .2s}
@@ -63,7 +63,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .toggle svg{width:13px;height:13px;fill:currentColor}
 
 /* التبويبات */
-.tabs-wrap{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+/* يلتصق تحت الشريط العلوي، وارتفاعه يُقاس في السكربت */
+.tabs-wrap{position:sticky;top:var(--top-h,0);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs{display:flex;align-items:center;gap:4px;padding:12px var(--gutter);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;display:flex;align-items:baseline;gap:.6em;padding:.55em 1.15em;border-radius:999px;color:rgba(255,255,255,.8);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
@@ -236,6 +237,12 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
   $('title').textContent = S.title;
   $('intro').textContent = S.intro;
 
+  /* الشريط العلوي ثابت أثناء التصفح، والتبويبات تلتصق تحته */
+  var topBar = document.querySelector('.top');
+  function setTopH() { document.documentElement.style.setProperty('--top-h', topBar.getBoundingClientRect().height + 'px'); }
+  setTopH();
+  addEventListener('resize', setTopH);
+
   var loop = [], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   P.forEach(function (p) { (p.loop || []).forEach(function (src) { loop.push({ src: src, title: p.title }); }); });
 
@@ -394,7 +401,7 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
     }
 
     if (!firstRender) {
-      var top = $('tabs-wrap').getBoundingClientRect().top + scrollY;
+      var top = document.querySelector('.hero').getBoundingClientRect().bottom + scrollY - topBar.getBoundingClientRect().height;
       window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
       page.focus({ preventScroll: true });
     }
