@@ -121,26 +121,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pager a:last-child{text-align:left;margin-inline-start:auto}
 
 /* صفحة الباقة: لوحة زرقاء، ثم مسار الخطوات، ثم بطاقة التواصل البيضاء */
-.page.is-offer{display:grid;gap:clamp(40px,6vw,96px)}
-.offer-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:end;padding:clamp(28px,5.4vw,88px);background:var(--blue);color:#fff;border-radius:calc(var(--radius) * 1.5)}
-.page .offer-panel h2{font-weight:500;font-size:clamp(2.7rem,1.3rem + 6.4vw,7.6rem);line-height:1.18;margin:0}
-.offer-panel p{margin-top:1em;max-width:36em;font-size:clamp(1.05rem,1rem + .55vw,1.5rem);line-height:1.8}
-.pixels{display:grid;grid-template-columns:repeat(6,clamp(14px,2.5vw,38px));gap:clamp(4px,.7vw,10px);direction:ltr}
+.page.is-offer{display:grid;gap:clamp(32px,4vw,64px)}
+.offer-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(24px,3.4vw,52px);background:var(--blue);color:#fff;border-radius:var(--radius)}
+.page .offer-panel h2{margin:0}
+.offer-panel p{margin-top:.6em;max-width:42em;font-size:1.08em}
+.pixels{display:grid;grid-template-columns:repeat(6,clamp(10px,1.3vw,20px));gap:clamp(3px,.4vw,6px);direction:ltr}
 .pixels i{aspect-ratio:1;background:#fff;border-radius:2px}
 .pixels i.k{background:#000}
 .pixels i.o{background:none}
 
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
-.step-head{display:flex;align-items:center;gap:clamp(12px,1.4vw,20px);margin-bottom:clamp(20px,2.2vw,32px)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.step-head{display:flex;align-items:center;gap:clamp(10px,1.1vw,16px);margin-bottom:clamp(12px,1.4vw,20px)}
 .step:not(:last-child) .step-head::after{content:"";flex:1;border-top:2px dashed rgba(255,255,255,.34)}
-.step-icon{flex:none;display:grid;place-items:center;width:clamp(56px,5.4vw,76px);aspect-ratio:1;background:var(--blue);border-radius:var(--radius);color:#fff}
+.step-icon{flex:none;display:grid;place-items:center;width:clamp(44px,3.4vw,52px);aspect-ratio:1;background:var(--blue);border-radius:clamp(10px,1vw,14px);color:#fff}
 .step-icon svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.step h3{font-weight:500;font-size:clamp(1.35rem,1.15rem + .8vw,1.9rem);line-height:1.4;margin-bottom:.5em}
+.step h3{font-weight:500;font-size:1.15em;line-height:1.4;margin-bottom:.35em}
 .step p{color:var(--muted);max-width:26em}
 
-.contact-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:clamp(24px,4vw,56px);padding:clamp(28px,4.4vw,72px);background:#fff;color:#000;border-radius:calc(var(--radius) * 1.5)}
-.contact-card>img{width:clamp(150px,17vw,260px);height:auto}
-.mail{display:inline-flex;align-items:center;gap:.5em;direction:ltr;color:#000;text-decoration:none;font-size:clamp(.95rem,5vw,3rem);line-height:1.3;white-space:nowrap;transition:color .2s}
+.contact-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:clamp(16px,3vw,40px);padding:clamp(20px,2.6vw,40px) clamp(24px,3.4vw,52px);background:#fff;color:#000;border-radius:var(--radius)}
+.contact-card>img{width:clamp(96px,8vw,136px);height:auto}
+.mail{display:inline-flex;align-items:center;gap:.5em;direction:ltr;color:#000;text-decoration:none;font-size:clamp(.95rem,4.4vw,1.15em);line-height:1.3;white-space:nowrap;transition:color .2s}
 .mail svg{flex:none;width:1em;height:1em;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mail:hover{color:var(--blue)}
 
