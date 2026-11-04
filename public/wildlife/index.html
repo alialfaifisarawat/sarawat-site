@@ -72,10 +72,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tab:hover{background:rgba(255,255,255,.1);color:var(--text)}
 .tab[aria-current=page]{background:var(--text);color:#000}
 .tab[aria-current=page] span{color:rgba(0,0,0,.6)}
-.tab-offer{position:sticky;inset-inline-end:0;margin-inline-start:auto;background:#000;box-shadow:0 0 0 10px #000;border:1px solid var(--blue);color:var(--text)}
-.tab-offer::before{content:"";position:absolute;top:-12px;bottom:-12px;inset-inline-start:100%;width:var(--gutter);background:#000;pointer-events:none}
-.tab-offer:hover{background:var(--blue)}
-.tab-offer[aria-current=page]{background:var(--blue);color:#fff}
 .where{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px var(--gutter);border-bottom:1px solid var(--line);color:var(--muted);font-size:.86em}
 .where b{font-weight:500;color:var(--text)}
 .where small{font-size:.82em;margin-inline-start:.7em;color:rgba(255,255,255,.6)}
@@ -118,12 +114,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pager a{text-decoration:none;color:var(--muted);transition:color .2s}
 .pager a:hover{color:var(--text)}
 .pager a b{display:block;font-weight:400;color:var(--text);font-size:1.15em}
-.pager a:last-child{text-align:left;margin-inline-start:auto}
+.pager a.next{text-align:left;margin-inline-start:auto}
 
 /* صفحة الباقة: لوحة زرقاء، ثم مسار الخطوات، ثم بطاقة التواصل البيضاء */
-.page.is-offer{display:grid;gap:clamp(32px,4vw,64px)}
+.site-footer{display:grid;gap:clamp(32px,4vw,64px);padding:clamp(40px,5vw,72px) var(--gutter) clamp(40px,5vw,72px);border-top:1px solid var(--line)}
 .offer-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(24px,3.4vw,52px);background:var(--blue);color:#fff;border-radius:var(--radius)}
-.page .offer-panel h2{margin:0}
+.site-footer h2{font-weight:500;font-size:clamp(2.2rem,1.5rem + 3vw,4.4rem);line-height:1.25;margin:0}
 .offer-panel p{margin-top:.6em;max-width:42em;font-size:1.08em}
 .pixels{display:grid;grid-template-columns:repeat(6,clamp(10px,1.3vw,20px));gap:clamp(3px,.4vw,6px);direction:ltr}
 .pixels i{aspect-ratio:1;background:#fff;border-radius:2px}
@@ -161,8 +157,7 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
   .step-head{grid-row:1 / span 2;flex-direction:column;gap:8px;margin-bottom:0}
   .step:not(:last-child) .step-head::after{border-top:0;border-inline-start:2px dashed rgba(255,255,255,.34);min-height:20px;margin-bottom:8px}
   .step p{padding-bottom:28px}
-  .tab-offer{margin-inline-start:12px}
-  .stills,.stills.flip{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:none}
+    .stills,.stills.flip{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:none}
   .still,.still:nth-child(1),.still:nth-child(2),.still:nth-child(3),.still:nth-child(4){grid-area:auto;height:auto}
   .still:nth-child(1),.still:nth-child(4){grid-column:1/-1;aspect-ratio:16/9}
   .still:nth-child(2),.still:nth-child(3){aspect-ratio:1/1}
@@ -216,6 +211,8 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
     <p><a href="https://vimeo.com/1040932856">الاحتفال باستضافة السعودية لكأس العالم 2034</a></p>
   </noscript>
 </main>
+
+<footer class="site-footer" id="offer"></footer>
 
 <dialog id="lb" aria-label="عرض اللقطة بملء الشاشة">
   <img id="lb-img" alt="">
@@ -307,7 +304,6 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
   var tabs = P.map(function (p, i) {
     return '<a class="tab" data-id="' + esc(p.id) + '" href="#' + esc(p.id) + '"><span>' + pad(i + 1) + '</span>' + esc(p.tab || p.title) + '</a>';
   }).join('');
-  tabs += '<a class="tab tab-offer" data-id="' + esc(O.id) + '" href="#' + esc(O.id) + '">' + esc(O.tab) + '</a>';
   $('tabs').innerHTML = tabs;
 
   /* ---------- الصفحات ---------- */
@@ -331,7 +327,7 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
       }).join('') + '</div>' +
       '<nav class="pager" aria-label="التنقل بين الأفلام">' +
         (prev ? '<a href="#' + esc(prev.id) + '">الفيلم السابق<b>' + esc(prev.tab || prev.title) + '</b></a>' : '') +
-        '<a href="#' + (next ? esc(next.id) : esc(O.id)) + '">' + (next ? 'الفيلم التالي' : 'الخطوة التالية') + '<b>' + esc(next ? (next.tab || next.title) : O.tab) + '</b></a>' +
+        (next ? '<a class="next" href="#' + esc(next.id) + '">الفيلم التالي<b>' + esc(next.tab || next.title) + '</b></a>' : '') +
       '</nav>';
   }
   var ICONS = {
@@ -369,30 +365,19 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
     var id = currentId;
     var i = -1;
     P.forEach(function (p, n) { if (p.id === id) i = n; });
-    var isOffer = id === O.id;
-    if (i < 0 && !isOffer) i = 0;
-    var page = $('page');
+    if (i < 0) i = 0;
+    var page = $('page'), p = P[i];
 
-    if (isOffer) {
-      page.innerHTML = offerHTML();
-      page.classList.add('is-offer');
-      lbList = [];
-      document.title = O.tab + ' | سروات';
-      $('where').innerHTML = '<span>أنت هنا: <b>' + esc(O.tab) + '</b></span>';
-    } else {
-      var p = P[i];
-      page.innerHTML = projectHTML(p, i);
-      page.classList.remove('is-offer');
-      lbList = p.stills;
-      document.title = p.title + ' | سروات';
-      var bar = '';
-      P.forEach(function (_, n) { bar += '<i class="' + (n === i ? 'on' : '') + '"></i>'; });
-      $('where').innerHTML = '<span>أنت هنا: <b><bdi>' + esc(p.tab || p.title) + '</bdi></b><small><bdi>' + (i + 1) + ' من ' + P.length + '</bdi></small></span><span class="bar" aria-hidden="true">' + bar + '</span>';
-    }
+    page.innerHTML = projectHTML(p, i);
+    lbList = p.stills;
+    document.title = p.title + ' | سروات';
+    var progress = '';
+    P.forEach(function (_, n) { progress += '<i class="' + (n === i ? 'on' : '') + '"></i>'; });
+    $('where').innerHTML = '<span>أنت هنا: <b><bdi>' + esc(p.tab || p.title) + '</bdi></b><small><bdi>' + (i + 1) + ' من ' + P.length + '</bdi></small></span><span class="bar" aria-hidden="true">' + progress + '</span>';
 
-    var activeId = isOffer ? O.id : P[i].id, activeTab = null;
+    var activeTab = null;
     document.querySelectorAll('.tab').forEach(function (t) {
-      if (t.dataset.id === activeId) { t.setAttribute('aria-current', 'page'); activeTab = t; }
+      if (t.dataset.id === p.id) { t.setAttribute('aria-current', 'page'); activeTab = t; }
       else t.removeAttribute('aria-current');
     });
     if (activeTab) {
@@ -407,7 +392,17 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
     }
     firstRender = false;
   }
-  function syncFromUrl() { currentId = readHash(); route(); }
+  function scrollToFooter() {
+    var stuck = topBar.getBoundingClientRect().height + $('tabs-wrap').getBoundingClientRect().height;
+    var top = $('offer').getBoundingClientRect().top + scrollY - stuck;
+    window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function syncFromUrl() {
+    var id = readHash();
+    if (id === O.id) { scrollToFooter(); return; }
+    currentId = id;
+    route();
+  }
   addEventListener('hashchange', syncFromUrl);
   addEventListener('popstate', syncFromUrl);
   document.addEventListener('click', function (e) {
@@ -422,6 +417,7 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
     if (!link) return;
     e.preventDefault();
     var id = decodeURIComponent(link.getAttribute('href').slice(1));
+    if (id === O.id) { scrollToFooter(); return; }
     if (id !== currentId) writeHash(id);
     currentId = id;
     route();
@@ -472,7 +468,11 @@ dialog img{max-width:calc(100% - 32px);max-height:calc(100% - 32px);object-fit:c
     if (e.key === 'ArrowRight') lbShow(lbIndex - 1);
   });
 
+  $('offer').innerHTML = offerHTML();
+  var openFooter = currentId === O.id;
+  if (openFooter) currentId = '';
   route();
+  if (openFooter) { scrollToFooter(); addEventListener('load', scrollToFooter); }
 })();
 </script>
 </body>
