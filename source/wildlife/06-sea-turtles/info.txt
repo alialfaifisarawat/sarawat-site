@@ -1,0 +1,5 @@
+title: السلاحف البحرية
+description_from_user: هذا الفيلم يتحدث عن حماية السلاحف البحرية المهددة بالانقراض، كما يوضح أجهزة الصيد الحديثة التي تتفادى صيد السلاحف أو الحاق الأذى بها
+video: https://vimeo.com/1112646838
+poster: poster.png (center logo, per user)
+stills: 1 title, 2 ruler, 3 map, 4 species, 5 silhouette (planned grid drops 3 unless user says otherwise)
