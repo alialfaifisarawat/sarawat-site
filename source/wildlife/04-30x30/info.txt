@@ -1,0 +1,5 @@
+title: 30X30
+description_from_user: فيديو يتحدث عن جهود المملكة في تخصيص ٣٠٪ من أرضها للمحميات الطبيعية، ويحدث عن أهمية المحميات ودورها في تنمية الحياة الفطرية
+video_en: https://vimeo.com/1242783370
+video_ar: https://vimeo.com/1242781983
+poster: poster.png (map, per user)
