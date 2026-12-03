@@ -117,6 +117,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .series li{padding-inline-start:14px;border-inline-start:2px solid var(--s-bright)}
 .series li b{display:block;font-weight:500;font-size:clamp(1rem,.92rem + .35vw,1.25rem)}
 .series li span{color:rgba(255,255,255,.78);font-size:clamp(.9rem,.84rem + .2vw,1.02rem);line-height:1.7}
+/* سلسلة فاتحة: نص داكن بلا تظليل، ويعود أبيض مع الصور الداكنة */
+.series.light .stage::after{background:none}
+.series.light .intro,.series.light li b{color:#000;transition:color .8s ease}
+.series.light li span{color:rgba(0,0,0,.72);transition:color .8s ease}
+.series.light.on-dark .intro,.series.light.on-dark li b{color:var(--text)}
+.series.light.on-dark li span{color:rgba(255,255,255,.78)}
 .thumbs{position:absolute;z-index:1;inset-inline-start:var(--pad);bottom:calc(var(--pad) + 56px);display:flex;gap:8px}
 .thumbs button{width:clamp(56px,6vw,92px);aspect-ratio:16/9;background-size:cover;background-position:center;opacity:.55;box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:opacity .3s,box-shadow .3s}
 .thumbs button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--s-bright)}
@@ -124,7 +130,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .series{display:grid;grid-template-rows:auto 1fr}
   .series .copy{width:100%;max-width:44rem}
   .series .stage{position:relative;inset:auto}
-  .series .stage::after{background:linear-gradient(to bottom,#000,rgba(0,0,0,0) 22%)}
+  .series .stage::after,.series.light .stage::after{background:linear-gradient(to bottom,#000,rgba(0,0,0,0) 22%)}
+  .series.light .intro,.series.light li b{color:var(--text)}
+  .series.light li span{color:rgba(255,255,255,.78)}
   .thumbs{inset-inline-start:auto;inset-inline-end:var(--pad)}
 }
 
@@ -303,7 +311,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       return '<div class="copy"><span class="label">' + esc(s.label) + '</span><p class="intro">' + esc(s.intro) + '</p>' +
           '<ol>' + s.points.map(function (p) { return '<li><b>' + esc(p.title) + '</b><span>' + esc(p.text) + '</span></li>'; }).join('') + '</ol></div>' +
         '<figure class="stage">' + s.images.map(function (im, n) {
-          return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '"' + (n ? ' loading="lazy"' : ' class="on"') + '>';
+          return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '"' + (im.dark ? ' data-dark="1"' : '') + (n ? ' loading="lazy"' : ' class="on"') + '>';
         }).join('') + '</figure>' +
         '<div class="thumbs" role="group" aria-label="صور السلسلة">' + s.images.map(function (im, n) {
           return '<button type="button" data-shot="' + n + '" aria-label="الصورة ' + (n + 1) + '" aria-current="' + (n ? 'false' : 'true') + '" style="background-image:url(' + esc(im.src) + ')"></button>';
@@ -351,7 +359,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   var stillTotal = S.filter(function (x) { return x.type === 'still'; }).length;
   function stillNo(i) { return S.slice(0, i + 1).filter(function (x) { return x.type === 'still'; }).length; }
   deck.innerHTML = S.map(function (s, i) {
-    return '<section class="slide ' + esc(s.type === 'frames' ? 'frames-slide' : s.type) + (s.image && s.image.light ? ' on-light' : '') + '" id="' + esc(s.id) + '" aria-roledescription="شريحة" aria-label="' + (i + 1) + ' من ' + S.length + '">' + render[s.type](s, stillNo(i), stillTotal) + '</section>';
+    return '<section class="slide ' + esc(s.type === 'frames' ? 'frames-slide' : s.type) + (s.image && s.image.light ? ' on-light' : '') + (s.type === 'series' && s.light ? ' light' : '') + '" id="' + esc(s.id) + '" aria-roledescription="شريحة" aria-label="' + (i + 1) + ' من ' + S.length + '">' + render[s.type](s, stillNo(i), stillTotal) + '</section>';
   }).join('');
   var slides = [].slice.call(deck.children), cur = 0;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, settling = false;
@@ -377,6 +385,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     var imgs = el.querySelectorAll('.stage img'), btns = el.querySelectorAll('.thumbs button');
     el.dataset.k = k;
     imgs.forEach(function (im, n) { im.classList.toggle('on', n === k); });
+    el.classList.toggle('on-dark', !!(imgs[k] && imgs[k].dataset.dark));
     btns.forEach(function (b, n) { b.setAttribute('aria-current', n === k ? 'true' : 'false'); });
   }
   function cycle(el, on) {
