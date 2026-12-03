@@ -175,13 +175,6 @@ window.DECK = {
     },
     {
       type: 'still',
-      id: 'frame-05',
-      label: 'أمثلة من الفيلم',
-      line: 'هي الضوء',
-      image: { src: 'frames/frame-05.webp', alt: 'مدينة ليلًا من الأعلى بشوارع مضيئة متقاطعة في لقطة عريضة' }
-    },
-    {
-      type: 'still',
       id: 'frame-06',
       label: 'أمثلة من الفيلم',
       line: 'هي الطاقة',
