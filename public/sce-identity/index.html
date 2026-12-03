@@ -46,6 +46,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .credits img{display:block;height:clamp(18px,1.8vw,26px);width:auto;margin-top:.35em}
 .credits .client-logo{height:clamp(40px,4vw,60px)}
 
+/* شرائح المحتوى */
+.eyebrow{display:flex;align-items:center;gap:.8em;color:var(--muted);font-size:clamp(.95rem,.85rem + .3vw,1.15rem)}
+.eyebrow span{color:var(--blue);font-weight:500;direction:ltr}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+.text,.script{overflow-y:auto;scrollbar-width:none}
+.text::-webkit-scrollbar,.script::-webkit-scrollbar{display:none}
+.text .body{margin-top:auto;margin-bottom:auto;padding-block:clamp(20px,4svh,56px);max-width:30em}
+.text .body p{font-size:clamp(1.15rem,min(.9rem + 1.3vw,3.4svh),2.1rem);line-height:1.75}
+.text .body p+p{margin-top:.9em}
+.text blockquote{margin:clamp(20px,3svh,40px) 0 0;padding-inline-start:clamp(16px,1.6vw,24px);border-inline-start:3px solid var(--blue);font-weight:500;font-size:clamp(1.3rem,min(1rem + 1.6vw,4svh),2.6rem);line-height:1.5}
+.script ol{list-style:none;margin:auto 0;padding:clamp(20px,4svh,56px) 0 0}
+.script li{font-weight:500;font-size:clamp(1.25rem,min(.9rem + 2vw,4.4svh),3rem);line-height:1.4;padding-block:.12em;color:var(--muted)}
+.script li:first-child{color:var(--text)}
+.script li.end{color:var(--text);margin-top:.5em;padding-top:.6em;border-top:1px solid var(--line)}
+.script li.end b{font-weight:500;color:var(--blue)}
+
 /* الختام */
 .close{justify-content:center;align-items:flex-start;gap:clamp(20px,3vw,40px)}
 .close h2{font-weight:500;font-size:clamp(2.4rem,1rem + 5vw,6rem);line-height:1.15}
@@ -84,6 +100,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var LOGO = '<img src="/img/logo-white.png" alt="سروات SARAWAT" width="491" height="177">';
 
+  var n = 0;
+  S.forEach(function (s) { if (s.label) s.num = ('0' + (++n)).slice(-2); });
+  function eyebrow(s) { return '<p class="eyebrow"><span>' + s.num + '</span>' + esc(s.label) + '</p>'; }
+
   var render = {
     cover: function () {
       return '<div class="brand">' + LOGO + '</div>' +
@@ -93,6 +113,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           (D.agency ? '<div>الوكالة<b>' + (D.agency.logo ? '<img src="' + esc(D.agency.logo) + '" alt="' + esc(D.agency.name) + '">' : esc(D.agency.name)) + '</b></div>' : '') +
           '<div>الإنتاج<b>سروات</b></div>' +
         '</div>';
+    },
+    text: function (s) {
+      return eyebrow(s) + '<div class="body">' + s.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        (s.quote ? '<blockquote>' + esc(s.quote) + '</blockquote>' : '') + '</div>';
+    },
+    script: function (s) {
+      return eyebrow(s) + '<ol>' + s.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
+        (s.end ? '<li class="end"><b>' + esc(s.end) + '</b></li>' : '') + '</ol>';
     },
     close: function (s) {
       return '<h2>' + esc(s.title) + '</h2><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' + LOGO;
@@ -115,7 +143,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   }
   function go(i, instant) {
     i = Math.max(0, Math.min(S.length - 1, i));
-    slides[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior: instant ? 'auto' : undefined });
+    if (instant) deck.style.scrollBehavior = 'auto';
+    slides[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior: instant ? 'instant' : 'smooth' });
+    if (instant) requestAnimationFrame(function () { deck.style.scrollBehavior = ''; });
     update(i);
   }
 
