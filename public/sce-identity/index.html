@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إطلاق هوية الهيئة السعودية للمهندسين | سروات</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url(/fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF}
+
+:root{
+  --text:#fff;
+  --blue:#0064ff;
+  --muted:rgba(255,255,255,.68);
+  --line:rgba(255,255,255,.16);
+  --pad:clamp(20px,5vw,96px);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color:var(--text);overflow:hidden}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* الشرائح: صف أفقي، والتالية على اليسار */
+.deck{display:flex;height:100svh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100vw;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;flex-direction:column;padding:var(--pad) var(--pad) calc(var(--pad) + 56px)}
+
+/* الغلاف */
+.cover .brand{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.cover .brand img{height:clamp(30px,3.6vw,52px);width:auto}
+.cover .main{margin-top:auto;margin-bottom:auto}
+.kind{display:inline-block;padding:.2em .9em;border-radius:999px;background:var(--blue);font-weight:500;font-size:clamp(.9rem,.8rem + .3vw,1.1rem)}
+.cover h1{margin-top:.45em;font-weight:500;font-size:clamp(2.6rem,1rem + 6.4vw,7.6rem);line-height:1.12}
+.credits{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,80px);padding-top:clamp(16px,2vw,28px);border-top:1px solid var(--line);color:var(--muted)}
+.credits b{display:block;font-weight:500;color:var(--text);font-size:clamp(1.05rem,.95rem + .5vw,1.4rem)}
+.credits img{display:block;height:clamp(18px,1.8vw,26px);width:auto;margin-top:.35em}
+
+/* الختام */
+.close{justify-content:center;align-items:flex-start;gap:clamp(20px,3vw,40px)}
+.close h2{font-weight:500;font-size:clamp(2.4rem,1rem + 5vw,6rem);line-height:1.15}
+.close a{color:var(--text);text-decoration:none;direction:ltr;font-size:clamp(1rem,.9rem + .6vw,1.5rem);border-bottom:1px solid var(--blue)}
+.close img{height:clamp(30px,3.6vw,52px);width:auto;margin-top:clamp(16px,3vw,48px)}
+
+/* شريط التحكم */
+.bar{position:fixed;inset-inline:var(--pad);bottom:clamp(14px,2.2vw,28px);display:flex;align-items:center;gap:clamp(12px,1.6vw,20px);z-index:2}
+.progress{flex:1;height:2px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;background:var(--blue);transform-origin:right;transition:transform .35s ease}
+.count{font-size:.9rem;color:var(--muted);min-width:4.5em;text-align:center;direction:ltr}
+.nav{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.nav:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.nav:disabled{opacity:.3;cursor:default}
+.nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.progress i{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-roledescription="عرض شرائح" tabindex="-1"></main>
+
+<div class="bar">
+  <button class="nav" id="prev" type="button" aria-label="الشريحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="progress" aria-hidden="true"><i id="fill"></i></div>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button class="nav" id="full" type="button" aria-label="ملء الشاشة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="nav" id="next" type="button" aria-label="الشريحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+</div>
+
+<script src="slides.js"></script>
+<script>
+(function () {
+  var D = window.DECK, S = D.slides;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var LOGO = '<img src="/img/logo-white.png" alt="سروات SARAWAT" width="491" height="177">';
+
+  var render = {
+    cover: function () {
+      return '<div class="brand">' + LOGO + '</div>' +
+        '<div class="main"><span class="kind">' + esc(D.kind) + '</span><h1>' + esc(D.title) + '</h1></div>' +
+        '<div class="credits">' +
+          '<div>العميل<b>' + esc(D.client) + '</b></div>' +
+          (D.agency ? '<div>الوكالة<b>' + (D.agency.logo ? '<img src="' + esc(D.agency.logo) + '" alt="' + esc(D.agency.name) + '">' : esc(D.agency.name)) + '</b></div>' : '') +
+          '<div>الإنتاج<b>سروات</b></div>' +
+        '</div>';
+    },
+    close: function (s) {
+      return '<h2>' + esc(s.title) + '</h2><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' + LOGO;
+    }
+  };
+
+  var deck = $('deck');
+  deck.innerHTML = S.map(function (s, i) {
+    return '<section class="slide ' + esc(s.type) + '" id="' + esc(s.id) + '" aria-roledescription="شريحة" aria-label="' + (i + 1) + ' من ' + S.length + '">' + render[s.type](s) + '</section>';
+  }).join('');
+  var slides = [].slice.call(deck.children), cur = 0;
+
+  function update(i) {
+    cur = i;
+    $('count').textContent = (i + 1) + ' / ' + S.length;
+    $('fill').style.transform = 'scaleX(' + ((i + 1) / S.length) + ')';
+    $('prev').disabled = i === 0;
+    $('next').disabled = i === S.length - 1;
+    try { history.replaceState(null, '', '#' + S[i].id); } catch (e) {}
+  }
+  function go(i, instant) {
+    i = Math.max(0, Math.min(S.length - 1, i));
+    slides[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior: instant ? 'auto' : undefined });
+    update(i);
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting && e.intersectionRatio > .6) update(slides.indexOf(e.target)); });
+  }, { root: deck, threshold: [.6] });
+  slides.forEach(function (el) { io.observe(el); });
+
+  $('next').addEventListener('click', function () { go(cur + 1); });
+  $('prev').addEventListener('click', function () { go(cur - 1); });
+  $('full').addEventListener('click', function () {
+    if (document.fullscreenElement) { document.exitFullscreen(); }
+    else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'ArrowLeft' || k === 'PageDown' || k === ' ') { e.preventDefault(); go(cur + 1); }
+    else if (k === 'ArrowRight' || k === 'PageUp') { e.preventDefault(); go(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); go(0); }
+    else if (k === 'End') { e.preventDefault(); go(S.length - 1); }
+  });
+
+  var start = 0, hash = location.hash.slice(1);
+  S.forEach(function (s, i) { if (s.id === hash) start = i; });
+  go(start, true);
+  addEventListener('resize', function () { go(cur, true); });
+})();
+</script>
+</body>
+</html>
