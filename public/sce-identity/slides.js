@@ -1,19 +1,22 @@
 /*
   شرائح العرض بالترتيب. لإضافة شريحة جديدة أضف كائنًا في المكان المناسب.
+  القالب مأخوذ من عرض سايت (/akwan-site/)، ويدعم كل أنواع شرائحه.
 
-  type: cover | text | script | palette | close
-  id: اسم قصير يظهر في رابط الشريحة (#intro).
-  label: عنوان القسم، ويُرقَّم تلقائيًا بحسب ترتيبه. الشرائح التي تحمل نفس العنوان تأخذ نفس الرقم.
-  text: body فقرات، و quote سطر بارز اختياري في آخرها.
-  script: lines أسطر النص، و end السطر الختامي البارز.
-  palette: colors أكواد الألوان بالترتيب، و title عنوان اختياري.
-  client.logo و agency.logo اختياريان: إن لم يوجد الشعار يظهر الاسم نصًا.
+  type: cover | text | script | reveal | direction | motion | series | people | frames | still | statement | close
+  text: فقرات (body) مع سطر بارز اختياري (quote).
+  script: أسطر النص (lines) مع سطر ختامي بارز (end).
+  direction: المربعات (tiles) تقبل لونًا بالكود مثل '#55319e'، والعناصر (elements) اختيارية.
+  reveal: صورة بملء الشاشة تبدأ معتمة وتضيء عند الوصول إليها، مع نص قبل الإضاءة (before) ونص بعدها (after).
+  still: لقطة من الفيلم بملء الشريحة، ويظهر رقمها ضمن مجموعتها تلقائيًا.
+  id: اسم قصير يظهر في رابط الشريحة (#cover).
+  client.emblem: رمز الهيئة وحده، ويظهر أعلى الشرائح وفي لوحة التوجه الفني. client.logo يظهر في الغلاف.
 */
 window.DECK = {
   title: 'إطلاق هوية الهيئة السعودية للمهندسين',
   kind: 'عرض فني',
-  client: { name: 'الهيئة السعودية للمهندسين', logo: 'img/sce-white.png' },
+  client: { name: 'الهيئة السعودية للمهندسين', logo: 'img/sce-white.png', emblem: 'img/sce-emblem.png' },
   agency: { name: 'هوية', logo: 'img/hawiya.png' },
+  director: { name: 'علي الفيفي Ali Alfaifi', logo: 'img/ali-alfaifi-white.png' },
 
   slides: [
     { type: 'cover', id: 'cover' },
@@ -40,8 +43,28 @@ window.DECK = {
       ],
       end: 'الهندسة رؤية، وخطة، ومسؤولية' },
 
-    { type: 'palette', id: 'colors', label: 'التوجه البصري', title: 'الألوان',
-      colors: ['#55319e', '#8b49f5', '#3a3a3a', '#00cbc0'] },
+    {
+      type: 'direction',
+      id: 'direction',
+      label: 'التوجه الفني',
+      intro: 'يتناغم التوجه الفني مع هوية الهيئة السعودية للمهندسين الجديدة، ومن خلاله نبني مشاهد الفيلم.',
+      tiles: [
+        { kind: 'emblem' },
+        { kind: 'swatch', color: '#00cbc0' },
+        { kind: 'swatch', color: '#3a3a3a' },
+        { kind: 'swatch', color: '#8b49f5' },
+        { kind: 'swatch', color: '#55319e' }
+      ],
+      elements: []
+    },
+
+    {
+      type: 'motion',
+      id: 'motion',
+      label: 'الحركة',
+      text: '',
+      video: { src: 'media/motion-sample.mp4', poster: 'media/motion-sample-poster.webp', label: 'عينة تحريك: مخططات هندسية، ثم جسر بخطوط هيكلية يخرج من الضباب، وتنتهي بتشكّل شعار الهيئة' }
+    },
 
     { type: 'close', id: 'thanks', title: 'شكرًا لكم', email: 'hello@sarawatfilms.com' }
   ]
