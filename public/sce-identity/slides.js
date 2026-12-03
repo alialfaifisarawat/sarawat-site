@@ -247,7 +247,6 @@ window.DECK = {
       type: 'still',
       id: 'frame-15',
       label: 'أمثلة من الفيلم',
-      line: 'هي الآلة',
       image: { src: 'frames/frame-15.webp', alt: 'مهندسة ترسم على طاولة في ورشة واسعة يتحرك حولها مهندسون' }
     },
     {
