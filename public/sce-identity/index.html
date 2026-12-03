@@ -119,7 +119,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         '<div class="main"><span class="kind">' + esc(D.kind) + '</span><h1>' + esc(D.title) + '</h1></div>' +
         '<div class="credits">' +
           '<div>العميل<b>' + (D.client.logo ? '<img class="client-logo" src="' + esc(D.client.logo) + '" alt="' + esc(D.client.name) + '">' : esc(D.client.name)) + '</b></div>' +
-          (D.agency ? '<div>الوكالة<b>' + (D.agency.logo ? '<img src="' + esc(D.agency.logo) + '" alt="' + esc(D.agency.name) + '">' : esc(D.agency.name)) + '</b></div>' : '') +
+          (D.agency ? '<div>الوكالة<b>' + (D.agency.logo ? '<img class="client-logo" src="' + esc(D.agency.logo) + '" alt="' + esc(D.agency.name) + '">' : esc(D.agency.name)) + '</b></div>' : '') +
           '<div>الإنتاج<b>سروات</b></div>' +
         '</div>';
     },

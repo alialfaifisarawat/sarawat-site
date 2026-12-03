@@ -13,7 +13,7 @@ window.DECK = {
   title: 'إطلاق هوية الهيئة السعودية للمهندسين',
   kind: 'عرض فني',
   client: { name: 'الهيئة السعودية للمهندسين', logo: 'img/sce-white.png' },
-  agency: { name: 'هوية' },
+  agency: { name: 'هوية', logo: 'img/hawiya.png' },
 
   slides: [
     { type: 'cover', id: 'cover' },
