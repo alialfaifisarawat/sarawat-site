@@ -158,11 +158,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.6vw,24px);align-items:start}
 .shots img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 0 0 1px var(--line);opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 200ms + .15s)}
 .frames-slide.is-active .shots img{opacity:1;transform:none}
+.shots.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:820px),(max-aspect-ratio:1/1){
   .frames-slide{justify-content:flex-start;overflow-y:auto}
   .frames-slide>:first-child{margin-top:auto}
   .frames-slide>:last-child{margin-bottom:auto}
   .shots{grid-template-columns:minmax(0,1fr)}
+  .shots.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* أمثلة من الفيلم: لقطة واحدة بملء الشريحة */
@@ -318,7 +320,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     },
     frames: function (s) {
       return '<div><span class="label">' + esc(s.label) + '</span><h2>' + esc(s.title) + '</h2><p class="intro">' + esc(s.text) + '</p></div>' +
-        '<div class="shots">' + s.images.map(function (im, n) {
+        '<div class="shots' + (s.columns === 4 ? ' cols-4' : '') + '">' + s.images.map(function (im, n) {
           return '<img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" style="--i:' + n + '">';
         }).join('') + '</div>';
     },
