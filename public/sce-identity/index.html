@@ -62,6 +62,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .script li.end{color:var(--text);margin-top:.5em;padding-top:.6em;border-top:1px solid var(--line)}
 .script li.end b{font-weight:500;color:var(--blue)}
 
+/* الألوان */
+.palette h2{margin-top:clamp(20px,3svh,40px);font-weight:500;font-size:clamp(1.6rem,min(1rem + 2.4vw,6svh),3.6rem);line-height:1.2}
+.swatches{flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(10px,1.2vw,20px);margin-top:clamp(20px,3svh,40px);min-height:0}
+.swatch{position:relative;border-radius:clamp(12px,1.4vw,22px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:flex;align-items:flex-end;padding:clamp(14px,1.6vw,24px);min-height:120px}
+.swatch code{font:500 clamp(1rem,.85rem + .6vw,1.5rem)/1 "IBM Plex Sans Arabic",system-ui,sans-serif;direction:ltr;letter-spacing:.04em;text-transform:uppercase}
+.swatch.light code{color:#000}
+@media (max-width:640px){.swatches{grid-template-columns:repeat(2,1fr)}}
+
 /* الختام */
 .close{justify-content:center;align-items:flex-start;gap:clamp(20px,3vw,40px)}
 .close h2{font-weight:500;font-size:clamp(2.4rem,1rem + 5vw,6rem);line-height:1.15}
@@ -101,7 +109,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   var LOGO = '<img src="/img/logo-white.png" alt="سروات SARAWAT" width="491" height="177">';
 
   var n = 0;
-  S.forEach(function (s) { if (s.label) s.num = ('0' + (++n)).slice(-2); });
+  var nums = {};
+  S.forEach(function (s) { if (s.label) s.num = nums[s.label] || (nums[s.label] = ('0' + (++n)).slice(-2)); });
   function eyebrow(s) { return '<p class="eyebrow"><span>' + s.num + '</span>' + esc(s.label) + '</p>'; }
 
   var render = {
@@ -121,6 +130,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     script: function (s) {
       return eyebrow(s) + '<ol>' + s.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
         (s.end ? '<li class="end"><b>' + esc(s.end) + '</b></li>' : '') + '</ol>';
+    },
+    palette: function (s) {
+      return eyebrow(s) + (s.title ? '<h2>' + esc(s.title) + '</h2>' : '') +
+        '<div class="swatches" style="--n:' + s.colors.length + '">' + s.colors.map(function (c) {
+          var h = c.replace('#', ''), r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
+          var light = (.299 * r + .587 * g + .114 * b) > 130;
+          return '<div class="swatch' + (light ? ' light' : '') + '" style="background:#' + esc(h) + '"><code>#' + esc(h) + '</code></div>';
+        }).join('') + '</div>';
     },
     close: function (s) {
       return '<h2>' + esc(s.title) + '</h2><a href="mailto:' + esc(s.email) + '">' + esc(s.email) + '</a>' + LOGO;

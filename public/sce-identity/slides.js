@@ -1,11 +1,12 @@
 /*
   شرائح العرض بالترتيب. لإضافة شريحة جديدة أضف كائنًا في المكان المناسب.
 
-  type: cover | text | script | close
+  type: cover | text | script | palette | close
   id: اسم قصير يظهر في رابط الشريحة (#intro).
-  label: عنوان القسم، ويُرقَّم تلقائيًا بحسب ترتيبه.
+  label: عنوان القسم، ويُرقَّم تلقائيًا بحسب ترتيبه. الشرائح التي تحمل نفس العنوان تأخذ نفس الرقم.
   text: body فقرات، و quote سطر بارز اختياري في آخرها.
   script: lines أسطر النص، و end السطر الختامي البارز.
+  palette: colors أكواد الألوان بالترتيب، و title عنوان اختياري.
   client.logo و agency.logo اختياريان: إن لم يوجد الشعار يظهر الاسم نصًا.
 */
 window.DECK = {
@@ -38,6 +39,9 @@ window.DECK = {
         'هي الثقافة.. هي المدينة'
       ],
       end: 'الهندسة رؤية، وخطة، ومسؤولية' },
+
+    { type: 'palette', id: 'colors', label: 'التوجه البصري', title: 'الألوان',
+      colors: ['#55319e', '#8b49f5', '#3a3a3a', '#00cbc0'] },
 
     { type: 'close', id: 'thanks', title: 'شكرًا لكم', email: 'hello@sarawatfilms.com' }
   ]
