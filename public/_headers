@@ -3,3 +3,9 @@
 
 /case-studies/media/*
   Cache-Control: public, max-age=31536000, immutable
+
+/akwan-site/*
+  Basic-Auth: site:site2027
+
+/sce-identity/*
+  Basic-Auth: sce:zYtKM93sqMpT6A
