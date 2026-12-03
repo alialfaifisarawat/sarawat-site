@@ -9,10 +9,11 @@
   reveal: صورة بملء الشاشة تبدأ معتمة وتضيء عند الوصول إليها، مع نص قبل الإضاءة (before) ونص بعدها (after).
   still: لقطة من الفيلم بملء الشريحة، ويظهر رقمها ضمن مجموعتها تلقائيًا.
   id: اسم قصير يظهر في رابط الشريحة (#cover).
+  tiles: emblem يأخذ صورة مختلفة عن رمز الهيئة عبر src.
   client.emblem: رمز الهيئة وحده، ويظهر أعلى الشرائح وفي لوحة التوجه الفني. client.logo يظهر في الغلاف.
 */
 window.DECK = {
-  title: 'إطلاق هوية الهيئة السعودية للمهندسين',
+  title: 'الهندسة رؤية، وخطة، ومسؤولية',
   kind: 'عرض فني',
   client: { name: 'الهيئة السعودية للمهندسين', logo: 'img/sce-white.png', emblem: 'img/sce-emblem.png' },
   agency: { name: 'هوية', logo: 'img/hawiya.png' },
@@ -49,7 +50,10 @@ window.DECK = {
       label: 'التوجه الفني',
       intro: 'يتناغم التوجه الفني مع هوية الهيئة السعودية للمهندسين الجديدة، ومن خلاله نبني مشاهد الفيلم.',
       tiles: [
-        { kind: 'emblem' },
+        { kind: 'image', src: 'img/dir-character.webp', alt: 'مهندس سعودي بثوب أبيض وخوذة يمشي في ممر خرساني تحت ضوء ضبابي', frame: 'dark' },
+        { kind: 'image', src: 'img/dir-drawing.webp', alt: 'رسم هندسي بالقلم لجسر معلّق على ورق أبيض', frame: 'bright', wide: true },
+        { kind: 'image', src: 'img/dir-wireframe.webp', alt: 'جسر بخطوط هيكلية بيضاء يخرج من الضباب', frame: 'dark', wide: true },
+        { kind: 'emblem', src: 'img/dir-shape.png', alt: 'شكل من عناصر هوية الهيئة: مثلثات ومربع وقوس بالبنفسجي والتركوازي' },
         { kind: 'swatch', color: '#00cbc0' },
         { kind: 'swatch', color: '#3a3a3a' },
         { kind: 'swatch', color: '#8b49f5' },

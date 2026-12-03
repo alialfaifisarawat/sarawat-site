@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>إطلاق هوية الهيئة السعودية للمهندسين | سروات</title>
+<title>الهندسة رؤية، وخطة، ومسؤولية | سروات</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -82,6 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tile.frame img{display:block;width:100%;height:100%;object-fit:cover;border-radius:clamp(4px,.6vw,9px)}
 .tile.emblem img{display:block;width:100%;height:100%}
 .tile.gap{margin-inline-start:clamp(10px,2vw,32px)}
+.board{height:min(clamp(64px,10.5vw,150px),calc((100vw - 2 * var(--pad) - clamp(6px,.9vw,14px) * var(--n) - clamp(10px,2vw,32px)) / var(--u)))}
 .c-pale{background:var(--s-pale)}.c-bright{background:var(--s-bright)}.c-dark{background:var(--s-dark)}
 .elements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);padding-top:clamp(18px,2.2vw,30px);border-top:1px solid var(--line)}
 .el h3{display:flex;align-items:center;gap:.6em;margin:0 0 .45em;font-weight:500;font-size:clamp(1.05rem,.95rem + .45vw,1.4rem)}
@@ -176,7 +177,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .direction{justify-content:flex-start;overflow-y:auto}
   .direction>:first-child{margin-top:auto}
   .direction>:last-child{margin-bottom:auto}
-  .board{height:min(96px,calc((100vw - 2 * var(--pad) - 36px) / 7.4));gap:6px}
+  .board{flex-wrap:wrap;height:auto;gap:6px}
+  .board .tile{height:min(96px,calc((100vw - 2 * var(--pad) - 12px) / 5.7))}
   .tile.gap{margin-inline-start:0}
   .elements{grid-template-columns:minmax(0,1fr)}
 }
@@ -272,13 +274,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       var tiles = s.tiles.map(function (t, n) {
         var st = ' style="--i:' + n + '"';
         if (t.kind === 'image') return '<div class="tile frame c-' + esc(t.frame) + (t.wide ? ' wide' : '') + '"' + st + '><img src="' + esc(t.src) + '" alt="' + esc(t.alt) + '"></div>';
-        if (t.kind === 'emblem') return '<div class="tile emblem' + (n ? ' gap' : '') + '"' + st + '><img src="' + esc(D.client.emblem || D.client.logo) + '" alt="' + esc(D.client.name) + '"></div>';
+        if (t.kind === 'emblem') return '<div class="tile emblem' + (n ? ' gap' : '') + '"' + st + '><img src="' + esc(t.src || D.client.emblem || D.client.logo) + '" alt="' + esc(t.alt || D.client.name) + '"></div>';
         if (/^#/.test(t.color)) return '<div class="tile"' + st.slice(0, -1) + ';background:' + esc(t.color) + '" aria-hidden="true"></div>';
         return '<div class="tile c-' + esc(t.color) + '"' + st + ' aria-hidden="true"></div>';
       }).join('');
       var mark = { bright: '<i class="c-bright"></i>', black: '<i class="k"></i>', square: '<i class="q"></i>' };
       return '<div><span class="label">' + esc(s.label) + '</span><p class="intro">' + esc(s.intro) + '</p></div>' +
-        '<div class="board">' + tiles + '</div>' +
+        '<div class="board" style="--n:' + s.tiles.length + ';--u:' + s.tiles.reduce(function (a, t) { return a + (t.wide ? 518 / 223 : 1); }, 0).toFixed(2) + '">' + tiles + '</div>' +
         (s.elements && s.elements.length ? '<div class="elements">' + s.elements.map(function (e) {
           var m = /^#/.test(e.swatch || '') ? '<i style="background:' + esc(e.swatch) + '"></i>' : (mark[e.swatch] || '');
           return '<div class="el"><h3>' + m + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div>';
