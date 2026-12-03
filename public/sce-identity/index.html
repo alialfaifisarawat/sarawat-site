@@ -317,7 +317,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     },
     still: function (s, n, total) {
       return '<div class="head"><span class="label">' + esc(s.label) + '</span><span class="num">' + n + ' / ' + total + '</span></div>' +
-        '<div class="screen"><img src="' + esc(s.image.src) + '" alt="' + esc(s.image.alt) + '"></div>';
+        '<div class="screen"><img src="' + esc(s.image.src) + '" alt="' + esc(s.image.alt) + '" loading="lazy" decoding="async"></div>';
     },
     statement: function (s) {
       return '<p class="lead">' + esc(s.lead) + '</p><h2>' + esc(s.statement) + '</h2>';

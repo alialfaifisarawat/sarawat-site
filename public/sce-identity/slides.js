@@ -70,6 +70,127 @@ window.DECK = {
       video: { src: 'media/motion-sample.mp4', poster: 'media/motion-sample-poster.webp', label: 'عينة تحريك: مخططات هندسية، ثم جسر بخطوط هيكلية يخرج من الضباب، وتنتهي بتشكّل شعار الهيئة' }
     },
 
+    {
+      type: 'still',
+      id: 'frame-01',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-01.webp', alt: 'امرأة بعباءة تقف بين أعمدة شاهقة تطل على البحر عند الغسق، وانعكاسها على الماء' }
+    },
+    {
+      type: 'still',
+      id: 'frame-02',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-02.webp', alt: 'مهندس سعودي بثوب وخوذة يمشي في ممر خرساني تحت ضوء ضبابي' }
+    },
+    {
+      type: 'still',
+      id: 'frame-04',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-04.webp', alt: 'مدينة ليلًا من الأعلى بشوارع مضيئة متقاطعة كشبكة منتظمة' }
+    },
+    {
+      type: 'still',
+      id: 'frame-05',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-05.webp', alt: 'أسلاك كهرباء تتقاطع فوق السحاب ويسري فيها ضوء' }
+    },
+    {
+      type: 'still',
+      id: 'frame-06',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-06.webp', alt: 'برجا كهرباء فوق السحاب يمتد بينهما سلك مضيء' }
+    },
+    {
+      type: 'still',
+      id: 'frame-07',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-07.webp', alt: 'جسر بخطوط هيكلية بيضاء في الضباب وعليه شكل من الهوية باللون التركوازي' }
+    },
+    {
+      type: 'still',
+      id: 'frame-08',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-08.webp', alt: 'جسر معلّق يعبر فوق بحر من السحاب' }
+    },
+    {
+      type: 'still',
+      id: 'frame-09',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-09.webp', alt: 'مهندسان أمام مبنيين معماريين: هرم أسود ومبنى ترابي على درج' }
+    },
+    {
+      type: 'still',
+      id: 'frame-10',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-10.webp', alt: 'برج بواجهة هندسية مرسومة بخطوط بيضاء وتظهر فيه قطعة تركوازية' }
+    },
+    {
+      type: 'still',
+      id: 'frame-11',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-11.webp', alt: 'قمة برج تخرج من السحاب ويلمع عليها الضوء' }
+    },
+    {
+      type: 'still',
+      id: 'frame-12',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-12.webp', alt: 'أربع لقطات متجاورة لمحركات توربينية وزخرفة دائرية بخطوط بيضاء' }
+    },
+    {
+      type: 'still',
+      id: 'frame-13',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-13.webp', alt: 'أربع لقطات متجاورة: مروحة محرك، طبق استقبال، توربين رياح، وقمر صناعي' }
+    },
+    {
+      type: 'still',
+      id: 'frame-14',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-14.webp', alt: 'ذراع آلية صناعية في ضوء جانبي وسط الضباب' }
+    },
+    {
+      type: 'still',
+      id: 'frame-15',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-15.webp', alt: 'مهندسة ترسم على طاولة في ورشة واسعة يتحرك حولها مهندسون' }
+    },
+    {
+      type: 'still',
+      id: 'frame-16',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-16.webp', alt: 'امرأة بعباءة بنفسجية تحمل جهازًا لوحيًا أمام مبنى من الطوب' }
+    },
+    {
+      type: 'still',
+      id: 'frame-17',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-17.webp', alt: 'أربع واجهات معمارية سعودية تراثية مرسومة بخطوط بيضاء مع تفاصيل تركوازية' }
+    },
+    {
+      type: 'still',
+      id: 'frame-18',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-18.webp', alt: 'أربع لقطات علوية لقطار وطرق ودوار ومدرج طائرات بخطوط بيانات' }
+    },
+    {
+      type: 'still',
+      id: 'frame-19',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-19.webp', alt: 'قطار مترو يمر على جسر أمام محطة وأبراج مدينة ليلًا في الضباب' }
+    },
+    {
+      type: 'still',
+      id: 'frame-21',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-21.webp', alt: 'أربع لقطات لأشكال هندسية خرسانية: مثلثات ومعين وهرم مقلوب' }
+    },
+    {
+      type: 'still',
+      id: 'frame-22',
+      label: 'أمثلة من الفيلم',
+      image: { src: 'frames/frame-22.webp', alt: 'شعار الهيئة السعودية للمهندسين بالأبيض على خلفية سوداء' }
+    },
+
     { type: 'close', id: 'thanks', title: 'شكرًا لكم', email: 'hello@sarawatfilms.com' }
   ]
 };
