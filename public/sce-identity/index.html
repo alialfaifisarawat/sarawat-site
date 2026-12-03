@@ -221,6 +221,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .script li{font-weight:500;font-size:clamp(1.25rem,min(.9rem + 1.9vw,4.4svh),3rem);line-height:1.4;padding-block:.1em;color:var(--muted)}
 .script li:first-child{color:var(--text)}
 .script li.end{color:var(--text);margin-top:.55em}
+.script .bg{position:absolute;inset:0;margin:0;z-index:0}
+.script .bg img{width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 2s ease,transform 7s cubic-bezier(.2,.6,.2,1)}
+.script.is-active .bg img{opacity:1;transform:none}
+.script .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.6),rgba(0,0,0,0) 50%)}
+.script>div,.script>ol{position:relative;z-index:1}
+@media (max-width:820px),(max-aspect-ratio:1/1){.script .bg::after{background:rgba(0,0,0,.62)}}
 .script li.end::before{content:"";display:block;width:56px;height:3px;margin-bottom:.55em;background:var(--s-bright);box-shadow:0 0 18px var(--s-bright)}
 
 /* الفاصل: صورة بملء الشاشة تضيء تدريجيًا، وعنوان كبير يدخلنا إلى قسم جديد */
@@ -267,7 +273,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav:disabled{opacity:.3;cursor:default}
 .nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.progress i,.reveal .media img,.reveal .after,.tile,.series .stage img,.style .frames img,.shots img,.still img,.still .line,.divider .media img,.divider h2,.divider p{transition:none}}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.progress i,.reveal .media img,.reveal .after,.tile,.series .stage img,.style .frames img,.shots img,.still img,.still .line,.script .bg img,.divider .media img,.divider h2,.divider p{transition:none}}
 </style>
 </head>
 <body>
@@ -365,7 +371,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         (s.quote ? '<blockquote>' + esc(s.quote) + '</blockquote>' : '') + '</div>';
     },
     script: function (s) {
-      return '<div><span class="label">' + esc(s.label) + '</span></div><ol>' +
+      return (s.image ? '<figure class="bg"><img src="' + esc(s.image.src) + '" alt="' + esc(s.image.alt) + '"' + (s.image.pos ? ' style="object-position:' + esc(s.image.pos) + '"' : '') + '></figure>' : '') + '<div><span class="label">' + esc(s.label) + '</span></div><ol>' +
         s.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') +
         (s.end ? '<li class="end">' + esc(s.end) + '</li>' : '') + '</ol>';
     },

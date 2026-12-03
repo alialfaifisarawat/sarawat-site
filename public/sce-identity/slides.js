@@ -46,6 +46,7 @@ window.DECK = {
     },
 
     { type: 'script', id: 'script', label: 'النص',
+      image: { src: 'img/script-tower.webp', alt: 'واجهة برج زجاجي ليلًا تضيء فيه أربع نوافذ متفرقة وسط الضباب', pos: '50% 50%' },
       lines: [
         'لا نراها، لكنها خلف كل ما نراه',
         'هي الضوء.. هي الطاقة',
