@@ -253,7 +253,6 @@ window.DECK = {
       type: 'still',
       id: 'frame-16',
       label: 'أمثلة من الفيلم',
-      line: 'هي الثقافة',
       image: { src: 'frames/frame-16.webp', alt: 'امرأة بعباءة بنفسجية تحمل جهازًا لوحيًا أمام مبنى من الطوب' }
     },
     {
