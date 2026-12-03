@@ -163,6 +163,13 @@ window.DECK = {
     },
     {
       type: 'still',
+      id: 'frame-03',
+      label: 'أمثلة من الفيلم',
+      line: 'لا نراها، لكنها خلف كل ما نراه',
+      image: { src: 'frames/frame-03.webp', alt: 'أربع لقطات متجاورة لمصعد زجاجي وسلم متحرك وجسر مشاة ونوافذ مضيئة في برج وسط الضباب' }
+    },
+    {
+      type: 'still',
       id: 'frame-04',
       label: 'أمثلة من الفيلم',
       line: 'هي الضوء',
@@ -172,8 +179,8 @@ window.DECK = {
       type: 'still',
       id: 'frame-05',
       label: 'أمثلة من الفيلم',
-      line: 'هي الطاقة',
-      image: { src: 'frames/frame-05.webp', alt: 'أسلاك كهرباء تتقاطع فوق السحاب ويسري فيها ضوء' }
+      line: 'هي الضوء',
+      image: { src: 'frames/frame-05.webp', alt: 'مدينة ليلًا من الأعلى بشوارع مضيئة متقاطعة في لقطة عريضة' }
     },
     {
       type: 'still',
@@ -271,7 +278,14 @@ window.DECK = {
       id: 'frame-19',
       label: 'أمثلة من الفيلم',
       line: 'هي المدينة',
-      image: { src: 'frames/frame-19.webp', alt: 'قطار مترو يمر على جسر أمام محطة وأبراج مدينة ليلًا في الضباب' }
+      image: { src: 'frames/frame-19.webp', alt: 'قطار مترو يمر على جسر أمام محطة مضيئة وأبراج مدينة ليلًا في ضباب داكن' }
+    },
+    {
+      type: 'still',
+      id: 'frame-20',
+      label: 'أمثلة من الفيلم',
+      line: 'هي المدينة',
+      image: { src: 'frames/frame-20.webp', alt: 'مدينة ليلًا من ارتفاع عالٍ تمتد أضواؤها تحت سحاب خفيف' }
     },
     {
       type: 'still',
