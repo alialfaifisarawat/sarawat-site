@@ -3,12 +3,12 @@
 
   type: cover | close
   id: اسم قصير يظهر في رابط الشريحة (#cover).
-  agency.logo اختياري: إن لم يوجد يظهر اسم الوكالة نصًا.
+  client.logo و agency.logo اختياريان: إن لم يوجد الشعار يظهر الاسم نصًا.
 */
 window.DECK = {
   title: 'إطلاق هوية الهيئة السعودية للمهندسين',
   kind: 'عرض فني',
-  client: 'الهيئة السعودية للمهندسين',
+  client: { name: 'الهيئة السعودية للمهندسين', logo: 'img/sce-white.png' },
   agency: { name: 'هوية' },
 
   slides: [

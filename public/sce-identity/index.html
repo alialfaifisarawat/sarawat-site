@@ -44,6 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .credits{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,80px);padding-top:clamp(16px,2vw,28px);border-top:1px solid var(--line);color:var(--muted)}
 .credits b{display:block;font-weight:500;color:var(--text);font-size:clamp(1.05rem,.95rem + .5vw,1.4rem)}
 .credits img{display:block;height:clamp(18px,1.8vw,26px);width:auto;margin-top:.35em}
+.credits .client-logo{height:clamp(40px,4vw,60px)}
 
 /* الختام */
 .close{justify-content:center;align-items:flex-start;gap:clamp(20px,3vw,40px)}
@@ -88,7 +89,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       return '<div class="brand">' + LOGO + '</div>' +
         '<div class="main"><span class="kind">' + esc(D.kind) + '</span><h1>' + esc(D.title) + '</h1></div>' +
         '<div class="credits">' +
-          '<div>العميل<b>' + esc(D.client) + '</b></div>' +
+          '<div>العميل<b>' + (D.client.logo ? '<img class="client-logo" src="' + esc(D.client.logo) + '" alt="' + esc(D.client.name) + '">' : esc(D.client.name)) + '</b></div>' +
           (D.agency ? '<div>الوكالة<b>' + (D.agency.logo ? '<img src="' + esc(D.agency.logo) + '" alt="' + esc(D.agency.name) + '">' : esc(D.agency.name)) + '</b></div>' : '') +
           '<div>الإنتاج<b>سروات</b></div>' +
         '</div>';
